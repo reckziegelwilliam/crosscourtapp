@@ -1,95 +1,27 @@
-# CrossCourt Tournament Management
+# CrossCourt
 
-A robust and open-source platform for managing tournaments, leveraging the latest in Next.js, server components, and modern web technologies.
+A tournament organizer prototype built with Next.js, Prisma and MySQL. The useful starting point is the relationship between **events, tournaments and divisions**. One event can contain several competitions, each with its own divisions.
 
-> **Note**
-> This application is currently in development. Stay updated on our progress via Twitter [@crosscourt_app](https://x.com/Crosscourt24551).
-> Check out the roadmap below for upcoming features.
+## Trace an event through the application
 
-## About this Project
+| Start here | What to look for |
+| --- | --- |
+| [Prisma schema](prisma/schema.prisma) | How events, tournaments and divisions belong together |
+| [Event API](app/api/events/route.ts) | Listing and creating events |
+| [Event editor](app/%28editor%29/evt-editor/%5BeventId%5D/page.tsx) | How a selected event reaches the editing interface |
+| [Tournament editor](app/%28editor%29/evt-editor/%5BeventId%5D/tournament-editor/%5BtournamentId%5D/page.tsx) | How the editor keeps both the event and tournament in the route |
 
-CrossCourt Tournament Management aims to provide a comprehensive solution for organizing and managing tournaments, including features like team management, match scheduling, bracket generation, and detailed statistics.
+## Run locally
 
-**This is not just a template.**
+This is an older prototype. Start with the data model before configuring external integrations. Use a development database and test accounts only.
 
-While the project is tailored for tournament management, the structure and components can serve as a reference for similar applications.
+1. Install pnpm with support for the checked-in [lockfile](pnpm-lock.yaml). Run `pnpm install --frozen-lockfile` at the repository root.
+2. Create a local `.env` using [the environment schema](env.mjs) as your checklist. The application expects authentication, mail and Stripe settings as well as the app URL. Prisma uses `DATABASE_URL` and a separate `SHADOW_DATABASE_URL` for development migrations.
+3. Review the [migrations](prisma/migrations/) and apply them to an empty local MySQL database with `pnpm exec prisma migrate deploy`. Inspect the [sample data script](prisma/seed.mjs) before using `pnpm seed`.
+4. Start `pnpm dev` and open [the local application](http://localhost:3000). Inspect your event in the editor before adding a tournament.
 
-## Performance Notice
+The committed screens and data model are the reference for current behavior. Treat automated scheduling, bracket generation and reporting as areas to verify before running a real tournament.
 
-> **Note**
-> This application utilizes the latest versions of Next.js 13 and React 18, which are still evolving. Some performance issues may arise during testing.
-> **Expect possible performance variations when using the application**.
-> If you encounter any issues, feel free to report them [@crosscourt_app](https://x.com/Crosscourt24551).
+## License and credit
 
-## Features
-
-- New Next.js `/app` directory
-- Dynamic Routing, Layouts, Nested Layouts, and Layout Groups
-- Data Fetching, Caching, and Mutation handling
-- Loading UI for improved user experience
-- Custom Route Handlers
-- Comprehensive Metadata Management
-- Server and Client Components
-- API Routes and Middleware integration
-- User Authentication using **NextAuth.js**
-- Database interactions using **Prisma**
-- Hosted Database on **PlanetScale**
-- UI Components with **Radix UI**
-- Documentation and Blog powered by **MDX** and **Contentlayer**
-- Subscription management using **Stripe**
-- Styling with **Tailwind CSS**
-- Data Validation using **Zod**
-- Written in **TypeScript**
-
-## Roadmap
-
-- [x] ~Basic tournament creation and management~
-- [x] ~User registration and authentication~
-- [x] ~Team management functionalities~
-- [x] ~Match scheduling automation~
-- [x] ~Bracket generation and management~
-- [x] ~Statistics tracking and reporting~
-- [x] ~Responsive design for various devices~
-- [ ] Integration with external calendar APIs for scheduling
-- [ ] Advanced notification systems
-
-## Known Issues
-
-Current limitations and ongoing fixes:
-
-1. ~OAuth issues with third-party providers (use email login)~
-2. ~[Prisma: File not found errors in serverless environments](https://github.com/prisma/prisma/issues/16117)~
-3. ~[Next.js 13: Client navigation not updating `<head>` tags correctly](https://github.com/vercel/next.js/issues/42414)~
-4. [Challenges with catch-all routes and image handling](https://github.com/vercel/next.js/issues/48162)
-
-## Running Locally
-
-To set up and run the application locally:
-
-1. Install dependencies using pnpm:
-
-   ```sh
-   pnpm install
-   ```
-
-2. Copy `.env.example` to `.env.local` and configure the environment variables:
-
-   ```sh
-   cp .env.example .env.local
-   ```
-
-3. Start the development server:
-
-   ```sh
-   pnpm dev
-   ```
-
-4. Seed the database with initial data:
-
-   ```sh
-   pnpm seed
-   ```
-
-## License
-
-Licensed under the [MIT license](https://github.com/your-repo/crosscourt-taxonomy/blob/main/LICENSE.md).
+The project uses the [MIT License](LICENSE.md). The file retains the original shadcn copyright notice. Third-party assets and names remain subject to their respective terms.
